@@ -1,3 +1,4 @@
+import { Customers } from './src/customers/customers.entity';
 import { Product } from './src/products/products.entity';
 import { DataSource } from 'typeorm';
 
@@ -8,6 +9,6 @@ export default new DataSource({
   username: 'root',
   password: '',
   database: 'curso',
-  entities: [Product],
+  entities: [Product, Customers],
   migrations: ['dist/migrations/*.js'],
 });

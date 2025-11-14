@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Put } from "@nestjs/common";
 import { CustomersService } from "./customers.service";
 import { UpsertDTO } from "./dto/upsert.dto"
 // @ -> é um decorator
@@ -11,14 +11,23 @@ export class CustomersController {
     constructor(private readonly customersService: CustomersService) {}
     
     @Get()
-    showAll() {
-        return {
-            'customers': this.customersService.get()
-        }
+    findAll() {
+        return this.customersService.findAll()
+        
     }
 
     @Post()
     create(@Body() bodyCustomer: UpsertDTO) {
         return this.customersService.create(bodyCustomer);
     }
+
+    @Put(':id')
+        update(@Param('id') customersID: number, @Body() updateBody: UpsertDTO) {
+            return this.customersService.update(customersID, updateBody);
+        }
+
+        @Delete(':id')
+            delete(@Param('id') customersID: number) {
+                return this.customersService.delete(customersID);
+            }
 }
